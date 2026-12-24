@@ -165,6 +165,18 @@ Run repeatedly until it reports "No pending jobs to triage."
 
 6. **Periodically run Career Strategy** analysis to see skill gaps and market trends.
 
+### Optional US source: The [Jobs API](https://thejobsapi.com/)
+
+**Try with free sample jobs** by running `python scripts/collect_thejobsapi.py "engineer"`.
+This prints up to 25 matches from 500 US jobs refreshed daily at midnight UTC. No key, database
+or profile is needed. Nothing enters your triage queue.
+
+**Connect your account** after the normal app setup. Set `THEJOBSAPI_KEY` in `.env` and run
+`python scripts/collect_thejobsapi.py "engineer" --account`. This makes one request for up to
+25 US jobs first seen in the last 24 hours. New matches go through the same duplicate and quality
+checks as JSearch. The command leaves AI triage to you and does not change scheduled collection.
+Full search has a free 14-day trial, then requires a subscription.
+
 ### Automation (Optional)
 
 Use your OS task scheduler to run `collect_jobs.py` and `run_triage.py` daily so new postings are triaged automatically.
