@@ -34,6 +34,8 @@ def normalize(job):
         minimum, maximum = salary.get("min"), salary.get("max")
         if type(minimum) is int and type(maximum) is int and 0 < minimum <= maximum:
             low, high = minimum, maximum
+        elif minimum in (None, 0) and type(maximum) is int and maximum > 0:
+            high = maximum
     return {
         "job_title": job["title"], "employer_name": job["organization"],
         "job_city": place.get("city") or place.get("label"), "job_country": "US",

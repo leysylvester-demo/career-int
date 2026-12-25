@@ -23,6 +23,14 @@ class CollectorTests(unittest.TestCase):
         self.assertTrue(get.call_args.args[0].endswith("/demo/jobs"))
         self.assertEqual(get.call_args.kwargs["headers"], {})
 
+    def test_annual_ceiling_survives_without_a_floor(self, get):
+        job = dict(JOB, salary=dict(JOB["salary"], min=0))
+        row = collector.normalize(job)
+        self.assertIsNone(row["job_min_salary"])
+        self.assertEqual(row["job_max_salary"], 100000)
+        job["salary"].update(period="WEEK", max=1500)
+        self.assertIsNone(collector.normalize(job)["job_max_salary"])
+
     def test_account_search_is_bounded_and_skips_hourly_pay(self, get):
         get.return_value.status_code = 200
         hourly = dict(JOB, salary=dict(JOB["salary"], period="HOUR"))
