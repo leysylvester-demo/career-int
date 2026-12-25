@@ -49,7 +49,7 @@ def fetch_jobs(query: str, location: str = "United States", num_pages: int = 1) 
             logger.error(f"Error fetching jobs for query '{query}': {e}")
     return all_jobs
 
-def save_jobs(raw_jobs: list) -> dict:
+def save_jobs(raw_jobs: list, source: str = "jsearch") -> dict:
     db = SessionLocal()
     new_count = 0
     duplicate_count = 0
@@ -76,7 +76,9 @@ def save_jobs(raw_jobs: list) -> dict:
             description_cleaned = clean_description(description_raw)
 
             remote_type = "remote"
-            if raw.get("job_is_remote"):
+            if source == "thejobsapi":
+                remote_type = raw.get("work_arrangement")
+            elif raw.get("job_is_remote"):
                 remote_type = "remote"
             elif raw.get("job_city"):
                 remote_type = "onsite"
@@ -88,7 +90,7 @@ def save_jobs(raw_jobs: list) -> dict:
                 location=location,
                 remote_type=remote_type,
                 posted_date=raw.get("job_posted_at_datetime_utc", ""),
-                source="jsearch",
+                source=source,
                 url=raw.get("job_apply_link", "") or raw.get("job_google_link", ""),
                 description_raw=description_raw,
                 description_cleaned=description_cleaned,
